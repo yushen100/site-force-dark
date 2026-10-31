@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>全站强制深色 · 高级设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>全站强制深色</h1>
+    <p class="sub">所有网站强制深色：优先使用网站自带的深色主题，没有官方深色时整页反色适配。</p>
+
+    <section class="group">
+      <h2>策略</h2>
+      <label class="check">
+        <input type="checkbox" id="preferNative" />
+        <span>优先使用网站自带的深色（推荐）</span>
+      </label>
+      <p class="hint">
+        会依次尝试：网站自己的深色主题（媒体查询 <code>prefers-color-scheme</code>）、主题类名 / 属性
+        （<code>.dark</code>、<code>.night</code>、<code>.dim</code>、<code>[data-theme="dark"]</code>、
+        <code>[data-bs-theme="dark"]</code> 等别名）；都不行才整页反色。
+        关掉后所有网站都直接整页反色。
+      </p>
+      <label class="check">
+        <input type="checkbox" id="keepMediaColors" />
+        <span>反色模式下，图片 / 视频 / iframe 保持原色</span>
+      </label>
+    </section>
+
+    <section class="group">
+      <h2>排除站点</h2>
+      <p class="hint">
+        每行一个域名或 origin，例如 <code>mail.example.com</code> 或 <code>https://example.com</code>。
+        命中的页面不会被处理。
+      </p>
+      <textarea id="excluded" rows="5" spellcheck="false" placeholder="mail.example.com"></textarea>
+    </section>
+
+    <section class="group">
+      <h2>说明</h2>
+      <p class="hint">
+        判断顺序：页面本身是深色 → 直接保持；网站有深色媒体查询 → 强制启用；
+        网站支持深色类名 / 属性 → 补上标记；最后才整页反色。
+      </p>
+      <p class="hint">
+        深色模式在各网站的叫法不一样（深色 / 夜间 / 暗色 / dark / night / dim / 主题），
+        识别时不依赖某个固定名称，而是看样式表里实际有没有对应的类名、属性或媒体查询。
+      </p>
+      <p class="hint">
+        如果网站的深色只能手动在设置里切换（没有类名 / 属性 / 媒体查询可触发），本扩展无法替它点菜单，
+        会退回整页反色；你在网站里手动切换一次并记住后，下次识别为深色页面就会保持原样。
+      </p>
+    </section>
+
+    <section class="group">
+      <h2>其他</h2>
+      <div class="actions">
+        <button id="reset" type="button" class="danger">恢复默认设置</button>
+      </div>
+      <p class="toast" id="toast"></p>
+    </section>
+  </main>
+
+  <script src="detect.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

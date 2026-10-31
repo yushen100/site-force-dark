@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>全站强制深色</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="title">
+      <span class="logo"></span>
+      <span>全站强制深色</span>
+    </div>
+    <label class="switch" title="总开关">
+      <input type="checkbox" id="globalEnabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div class="host" id="host">—</div>
+    <div class="status"><span class="pill idle" id="status">读取中…</span></div>
+  </section>
+
+  <section class="row">
+    <label for="siteMode">本站策略</label>
+    <select id="siteMode">
+      <option value="auto">自动（跟随总开关）</option>
+      <option value="on">强制开启</option>
+      <option value="off">强制关闭</option>
+    </select>
+  </section>
+
+  <footer class="foot">
+    <a href="#" id="openOptions">高级设置</a>
+    <span class="note">官方深色优先，否则反色</span>
+  </footer>
+
+  <script src="detect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
