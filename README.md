@@ -84,3 +84,9 @@
 ## 更新日志
 
 见 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
+
+## 许可证
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) 仅适用于 yushen100 原创的代码和文档。第三方代码、素材、引用内容及私人数据不在授权范围内，原有权利及许可保持不变。
